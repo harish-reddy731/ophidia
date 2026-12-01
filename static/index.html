@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ophidia — Python Coding Platform</title>
+  <meta name="description" content="Ophidia is an interactive Python coding platform with curated algorithm challenges, automated test cases, and a live Python 3 playground." />
+  <meta name="keywords" content="Ophidia, Python coding platform, Python playground, coding challenges, online Python IDE" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Ophidia — Python Coding Platform" />
+  <meta property="og:description" content="Solve Python coding challenges with automated tests or run freeform Python 3 code in the Ophidia Playground." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-icon">&gt;_</span>
+        <span class="brand-name">Ophidia</span>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="Platform Mode">
+        <button id="tab-challenges" class="mode-tab active" role="tab" aria-selected="true" data-mode="challenges">
+          Challenges
+        </button>
+        <button id="tab-playground" class="mode-tab" role="tab" aria-selected="false" data-mode="playground">
+          Playground
+        </button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div id="solved-badge" class="pill pill-progress" title="Challenges solved">
+        0 / 0 Solved
+      </div>
+      <div id="python-version" class="pill pill-runtime" title="Server Python Runtime">
+        Python
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <!-- Left Pane: Challenge Browser & Problem Statement (or Playground Presets) -->
+    <section id="left-pane" class="pane left-pane">
+      <div id="challenges-panel" class="panel-content">
+        <div class="challenge-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter by difficulty">
+            <button class="filter-btn active" data-diff="All">All</button>
+            <button class="filter-btn" data-diff="Easy">Easy</button>
+            <button class="filter-btn" data-diff="Medium">Medium</button>
+            <button class="filter-btn" data-diff="Hard">Hard</button>
+          </div>
+          <select id="challenge-select" class="challenge-select" aria-label="Select challenge"></select>
+        </div>
+
+        <div id="challenge-list" class="challenge-list"></div>
+
+        <article id="problem-view" class="problem-view">
+          <div class="problem-header">
+            <h1 id="problem-title" class="problem-title">Loading...</h1>
+            <div class="problem-meta">
+              <span id="problem-difficulty" class="diff-badge">Easy</span>
+              <div id="problem-tags" class="tag-list"></div>
+            </div>
+          </div>
+
+          <div id="problem-description" class="problem-description"></div>
+
+          <div id="problem-examples" class="problem-section"></div>
+
+          <div id="problem-constraints" class="problem-section"></div>
+
+          <div id="problem-hints" class="problem-section"></div>
+        </article>
+      </div>
+
+      <div id="playground-panel" class="panel-content hidden">
+        <div class="playground-sidebar">
+          <h2 class="section-heading">Python Playground</h2>
+          <p class="muted-text">
+            Write and execute arbitrary Python 3 code in an isolated subprocess with custom standard input.
+          </p>
+
+          <div class="preset-section">
+            <h3 class="subsection-heading">Quick Snippets</h3>
+            <div id="preset-list" class="preset-list"></div>
+          </div>
+
+          <div class="stdin-section">
+            <label for="playground-stdin" class="subsection-heading">Standard Input (stdin)</label>
+            <textarea
+              id="playground-stdin"
+              class="stdin-input"
+              placeholder="Optional input passed to input() / sys.stdin..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Code Editor & Output Console -->
+    <section class="pane right-pane">
+      <div class="editor-header">
+        <div class="editor-file">
+          <span class="file-dot"></span>
+          <span id="editor-filename">solution.py</span>
+        </div>
+        <div class="editor-actions">
+          <button id="btn-reset" class="btn btn-ghost" title="Reset to starter code">Reset</button>
+          <button id="btn-copy" class="btn btn-ghost" title="Copy code">Copy</button>
+          <button id="btn-run" class="btn btn-secondary" title="Run (Ctrl+Enter)">
+            Run Samples
+          </button>
+          <button id="btn-submit" class="btn btn-primary" title="Submit (Ctrl+Shift+Enter)">
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-container">
+        <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+        <textarea
+          id="code-editor"
+          class="code-editor"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+          aria-label="Python code editor"
+        ></textarea>
+      </div>
+
+      <div class="console-pane">
+        <div class="console-header">
+          <span class="console-title">Output &amp; Test Results</span>
+          <span id="exec-meta" class="exec-meta">Ready</span>
+        </div>
+        <div id="console-body" class="console-body">
+          <div class="console-empty">
+            Click <strong>Run Samples</strong> (<code>Ctrl+Enter</code>) or <strong>Submit</strong> (<code>Ctrl+Shift+Enter</code>) to execute your code.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
